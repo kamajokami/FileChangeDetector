@@ -1,0 +1,210 @@
+﻿@model FileChangeDetector.Web.Models.ViewModels.AnalyzeResultViewModel
+
+@{
+    ViewData["Title"] = "Analysis Results";
+}
+
+<div class="row">
+    <div class="col-12">
+        <!-- Header -->
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2>
+                <i class="fas fa-chart-bar me-2"></i>Analysis Results
+            </h2>
+            <a asp-action="Index" class="btn btn-outline-primary">
+                <i class="fas fa-arrow-left me-2"></i>New Analysis
+            </a>
+        </div>
+
+        @if (!Model.IsSuccess)
+        {
+            <!-- Error Alert -->
+            <div class="alert alert-danger" role="alert">
+                <h5 class="alert-heading">
+                    <i class="fas fa-exclamation-circle me-2"></i>Analysis Failed
+                </h5>
+                <p class="mb-0">@Model.ErrorMessage</p>
+            </div>
+        }
+        else
+        {
+            var result = Model.Result!;
+
+            <!-- Summary Cards -->
+            <div class="row mb-4">
+                <div class="col-md-3">
+                    <div class="card text-white bg-success">
+                        <div class="card-body text-center">
+                            <h3 class="mb-0">@result.NewFiles.Count</h3>
+                            <small>New Files</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-warning">
+                        <div class="card-body text-center">
+                            <h3 class="mb-0">@result.ModifiedFiles.Count</h3>
+                            <small>Modified Files</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-danger">
+                        <div class="card-body text-center">
+                            <h3 class="mb-0">@result.DeletedFiles.Count</h3>
+                            <small>Deleted Files</small>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card text-white bg-secondary">
+                        <div class="card-body text-center">
+                            <h3 class="mb-0">@result.UnchangedFiles.Count</h3>
+                            <small>Unchanged Files</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Info -->
+            <div class="alert alert-info">
+                <strong>Directory:</strong> @result.DirectoryPath<br />
+                <strong>Analyzed:</strong> @result.AnalyzedAtUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm:ss")<br />
+                <strong>First Run:</strong> @(result.IsFirstRun ? "Yes (all files marked as new)" : "No")
+            </div>
+
+            <!-- New Files -->
+            @if (result.NewFiles.Any())
+            {
+                <div class="card mb-3">
+                    <div class="card-header bg-success text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-plus-circle me-2"></i>New Files (@result.NewFiles.Count)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>File Path</th>
+                                        <th>Version</th>
+                                        <th>Size</th>
+                                        <th>Last Modified</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var file in result.NewFiles)
+                                    {
+                                        <tr>
+                                            <td><code>@file.RelativePath</code></td>
+                                            <td><span class="badge bg-success">v@file.Version</span></td>
+                                            <td>@FormatFileSize(file.SizeInBytes)</td>
+                                            <td>@file.LastModifiedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Modified Files -->
+            @if (result.ModifiedFiles.Any())
+            {
+                <div class="card mb-3">
+                    <div class="card-header bg-warning text-dark">
+                        <h5 class="mb-0">
+                            <i class="fas fa-edit me-2"></i>Modified Files (@result.ModifiedFiles.Count)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>File Path</th>
+                                        <th>Version</th>
+                                        <th>Size</th>
+                                        <th>Last Modified</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var file in result.ModifiedFiles)
+                                    {
+                                        <tr>
+                                            <td><code>@file.RelativePath</code></td>
+                                            <td><span class="badge bg-warning text-dark">v@file.Version</span></td>
+                                            <td>@FormatFileSize(file.SizeInBytes)</td>
+                                            <td>@file.LastModifiedUtc.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- Deleted Files -->
+            @if (result.DeletedFiles.Any())
+            {
+                <div class="card mb-3">
+                    <div class="card-header bg-danger text-white">
+                        <h5 class="mb-0">
+                            <i class="fas fa-trash me-2"></i>Deleted Files (@result.DeletedFiles.Count)
+                        </h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-sm table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>File Path</th>
+                                        <th>Last Version</th>
+                                        <th>Size</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @foreach (var file in result.DeletedFiles)
+                                    {
+                                        <tr>
+                                            <td><code>@file.RelativePath</code></td>
+                                            <td><span class="badge bg-danger">v@file.Version</span></td>
+                                            <td>@FormatFileSize(file.SizeInBytes)</td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            }
+
+            <!-- No Changes -->
+            @if (result.TotalChangesCount == 0 && !result.IsFirstRun)
+            {
+                <div class="alert alert-success">
+                    <i class="fas fa-check-circle me-2"></i>
+                    <strong>No changes detected!</strong> All @result.TotalFilesCount files remain unchanged since the last analysis.
+                </div>
+            }
+        }
+    </div>
+</div>
+
+@functions {
+    string FormatFileSize(long bytes)
+    {
+        string[] sizes = { "B", "KB", "MB", "GB" };
+        double fileSize = bytes;
+        int order = 0;
+        while (fileSize >= 1024 && order < sizes.Length - 1)
+        {
+            order++;
+            fileSize = fileSize / 1024;
+        }
+        return $"{fileSize:0.##} {sizes[order]}";
+    }
+}

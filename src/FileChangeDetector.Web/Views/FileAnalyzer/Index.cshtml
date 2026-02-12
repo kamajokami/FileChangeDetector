@@ -1,0 +1,81 @@
+﻿@model FileChangeDetector.Web.Models.ViewModels.AnalyzeRequestViewModel
+
+@{
+    ViewData["Title"] = "Directory Analysis";
+}
+
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card shadow">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">
+                    <i class="fas fa-search me-2"></i>Directory Change Detection
+                </h4>
+            </div>
+            <div class="card-body">
+                <p class="text-muted">
+                    Enter a directory path to analyze file changes. The application will detect new, modified, and deleted files since the last analysis.
+                </p>
+
+                <form asp-action="Analyze" method="post">
+                    <div class="mb-3">
+                        <label asp-for="DirectoryPath" class="form-label fw-bold"></label>
+                        <div class="input-group">
+                            <span class="input-group-text">
+                                <i class="fas fa-folder"></i>
+                            </span>
+                            <input asp-for="DirectoryPath"
+                                   class="form-control form-control-lg"
+                                   placeholder="C:\MyDocuments or /home/user/files"
+                                   autofocus />
+                        </div>
+                        <span asp-validation-for="DirectoryPath" class="text-danger"></span>
+                    </div>
+
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="fas fa-play me-2"></i>Run Analysis
+                        </button>
+                    </div>
+                </form>
+
+                @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+                {
+                    <div class="alert alert-danger mt-3" role="alert">
+                        <i class="fas fa-exclamation-triangle me-2"></i>
+                        <strong>Error:</strong>
+                        <ul class="mb-0 mt-2">
+                            @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+                            {
+                                <li>@error.ErrorMessage</li>
+                            }
+                        </ul>
+                    </div>
+                }
+            </div>
+            <div class="card-footer text-muted">
+                <small>
+                    <i class="fas fa-info-circle me-1"></i>
+                    Maximum file size: 50 MB | Maximum files per directory: 100
+                </small>
+            </div>
+        </div>
+
+        <div class="card mt-4">
+            <div class="card-body">
+                <h5 class="card-title">
+                    <i class="fas fa-question-circle me-2"></i>How it works
+                </h5>
+                <ol class="mb-0">
+                    <li><strong>First Run:</strong> All files are marked as "New" and saved to a snapshot.</li>
+                    <li><strong>Subsequent Runs:</strong> Files are compared with the previous snapshot to detect changes.</li>
+                    <li><strong>Versioning:</strong> Each file starts at version 1 and increments with each modification.</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

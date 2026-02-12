@@ -1,8 +1,287 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Home";
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
+<!-- Hero Section -->
+<div class="hero-section text-center py-5 mb-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="hero-icon mb-4">
+                    <i class="fas fa-folder-open fa-5x text-primary"></i>
+                </div>
+                <h1 class="display-4 fw-bold mb-3">File Change Detector</h1>
+                <p class="lead text-muted mb-4">
+                    Intelligent directory monitoring solution for tracking file changes with automatic versioning
+                </p>
+                <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+                    <a asp-controller="FileAnalyzer" asp-action="Index" class="btn btn-primary btn-lg px-4 gap-3">
+                        <i class="fas fa-play me-2"></i>Start Analysis
+                    </a>
+                    <a href="#features" class="btn btn-outline-secondary btn-lg px-4">
+                        Learn More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Features Section -->
+<div id="features" class="container mb-5">
+    <div class="row text-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold">Key Features</h2>
+            <p class="text-muted">Powerful file monitoring capabilities built with ASP.NET Core MVC</p>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Feature 1 -->
+        <div class="col-md-4">
+            <div class="card h-100 feature-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-search fa-3x text-primary"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Change Detection</h5>
+                    <p class="card-text text-muted">
+                        Automatically detects new, modified, and deleted files by comparing content hashes (SHA256)
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="col-md-4">
+            <div class="card h-100 feature-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-code-branch fa-3x text-success"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Automatic Versioning</h5>
+                    <p class="card-text text-muted">
+                        Tracks file versions incrementally - starting at v1 and incrementing with each detected change
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="col-md-4">
+            <div class="card h-100 feature-card">
+                <div class="card-body text-center">
+                    <div class="feature-icon mb-3">
+                        <i class="fas fa-database fa-3x text-warning"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">JSON Storage</h5>
+                    <p class="card-text text-muted">
+                        Lightweight snapshot storage without database dependency - perfect for simple deployments
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- How It Works Section -->
+<div class="bg-light py-5 mb-5">
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">How It Works</h2>
+                <p class="text-muted">Simple three-step process for directory monitoring</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-number mb-3">
+                        <span class="badge bg-primary rounded-circle p-3 fs-4">1</span>
+                    </div>
+                    <h5 class="fw-bold">Enter Directory Path</h5>
+                    <p class="text-muted">
+                        Provide the path to the directory you want to monitor (local or network path)
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-number mb-3">
+                        <span class="badge bg-primary rounded-circle p-3 fs-4">2</span>
+                    </div>
+                    <h5 class="fw-bold">Run Analysis</h5>
+                    <p class="text-muted">
+                        Click "Run Analysis" to scan all files and compare with previous snapshot
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-4">
+                <div class="text-center">
+                    <div class="step-number mb-3">
+                        <span class="badge bg-primary rounded-circle p-3 fs-4">3</span>
+                    </div>
+                    <h5 class="fw-bold">Review Changes</h5>
+                    <p class="text-muted">
+                        View detailed report of new, modified, deleted, and unchanged files with versions
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Technical Stack Section -->
+<div class="container mb-5">
+    <div class="row text-center mb-4">
+        <div class="col">
+            <h2 class="fw-bold">Technical Stack</h2>
+            <p class="text-muted">Built with modern .NET technologies</p>
+        </div>
+    </div>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                                <div>
+                                    <strong>ASP.NET Core 8 MVC</strong>
+                                    <br><small class="text-muted">Web framework</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                                <div>
+                                    <strong>C#</strong>
+                                    <br><small class="text-muted">Programming language</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                                <div>
+                                    <strong>Bootstrap 5</strong>
+                                    <br><small class="text-muted">UI framework</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                                <div>
+                                    <strong>Three-Layer Architecture</strong>
+                                    <br><small class="text-muted">Web / Core / Storage</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                                <div>
+                                    <strong>SHA256 Hashing</strong>
+                                    <br><small class="text-muted">Content change detection</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="d-flex align-items-center">
+                                <i class="fas fa-check-circle text-success me-3 fs-5"></i>
+                                <div>
+                                    <strong>JSON Serialization</strong>
+                                    <br><small class="text-muted">Snapshot persistence</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Specifications Section -->
+<div class="bg-light py-5 mb-5">
+    <div class="container">
+        <div class="row text-center mb-4">
+            <div class="col">
+                <h2 class="fw-bold">Specifications</h2>
+                <p class="text-muted">System requirements and limitations</p>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="list-group">
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <span><i class="fas fa-file-alt text-primary me-2"></i><strong>Maximum File Size</strong></span>
+                            <span class="badge bg-primary rounded-pill">50 MB</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <span><i class="fas fa-folder text-primary me-2"></i><strong>Max Files per Directory</strong></span>
+                            <span class="badge bg-primary rounded-pill">100 files</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <span><i class="fas fa-sync-alt text-primary me-2"></i><strong>Execution Mode</strong></span>
+                            <span class="badge bg-secondary rounded-pill">Manual</span>
+                        </div>
+                    </div>
+                    <div class="list-group-item">
+                        <div class="d-flex w-100 justify-content-between align-items-center">
+                            <span><i class="fas fa-shield-alt text-primary me-2"></i><strong>Hash Algorithm</strong></span>
+                            <span class="badge bg-success rounded-pill">SHA-256</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CTA Section -->
+<div class="container text-center mb-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-primary">
+                <div class="card-body p-5">
+                    <h3 class="fw-bold mb-3">Ready to Monitor Your Files?</h3>
+                    <p class="text-muted mb-4">
+                        Start detecting file changes in your directories with intelligent versioning and detailed reporting.
+                    </p>
+                    <a asp-controller="FileAnalyzer" asp-action="Index" class="btn btn-primary btn-lg">
+                        <i class="fas fa-rocket me-2"></i>Launch Application
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Footer Info -->
+<div class="container">
+    <div class="row">
+        <div class="col text-center text-muted">
+            <small>
+                <i class="fas fa-code me-1"></i>
+                Developed as a coding task for <strong>PUXDesign</strong> |
+                ASP.NET Core 8 MVC |
+                <i class="fab fa-github ms-2 me-1"></i>
+                <a href="#" class="text-decoration-none">View on GitHub</a>
+            </small>
+        </div>
+    </div>
 </div>
